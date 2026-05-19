@@ -1,0 +1,99 @@
+body{
+    background: #e5e5e5;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.cartao{
+    width: 600px;
+    height: 400px;
+    perspective: 1000px;
+}
+
+.cartao-interno{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+}
+
+.cartao:hover .cartao-interno{
+    transform: rotateY(180deg);
+}
+
+.frente,
+.verso{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #163ff8, #8b0dda);
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.conteudo{
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.carteira-img{
+    width: 180px;
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid white;
+}
+
+.carteira-img img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dados{
+    line-height: 1.8;
+}
+
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+}
+
+.verso{
+    transform: rotateY(180deg);
+}
+
+.item-preto{
+    width: 100%;
+    height: 50px;
+    background: black;
+    margin-top: 30px;
+    border-radius: 5px;
+}
+
+.assinatura{
+    background: white;
+    color: black;
+    padding: 15px;
+    margin-top: 40px;
+    border-radius: 5px;
+}
+.texto{
+    margin-top: 40px;
+    text-align: center;
+    line-height: 1.6;
+}
