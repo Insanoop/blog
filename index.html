@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carteirinha 3D</title>
-
+    <title>Carteira Estudantil</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="cartao">
-        <div class="cartao-interno">
-            <div class="frente">
+    <div class="cartao-container" onclick="virarCartao()">
+        
+        <div class="cartao-interno" id="cartao">
+            
+            <div class="frente face">
                 <h1>Carteira</h1>
                 <hr>
-                <div class="conteudo">
+                <div class="conteudo-frente">
                     <div class="carteira-img">
-                        <img src="/img/fad2200a-f0b0-47e8-8f55-c11cc53d698a.jpg" alt="Foto">
+                        <img src="sua-foto.jpg" alt="Foto">
                     </div>
                     <div class="dados">
                         <p>Nome: Jonas Mauricio Monteiro</p>
                         <p>CPF: 123.456.789-00</p>
                         <p>RG: 12.345.678-9</p>
-                        <p>Nascimento: 01/01/2000</p>
+                        <p>Data de Nascimento: 01/01/2000</p>
                         <p>Escola: SENAC</p>
                     </div>
                 </div>
@@ -34,24 +33,30 @@
                     <h3>2026</h3>
                 </div>
             </div>
-            <div class="verso">
+
+            <div class="verso face">
                 <h1>Verso</h1>
                 <hr>
-                <div class="item-preto"></div>
-                <div class="assinatura">
-                    Assinatura: ______________________
+                <div class="id">
+                    <div class="item-preto"></div>
                 </div>
-                <div class="texto">
-                    Este cartão é pessoal e intransferível.
-                    <br>
-                    Em caso de perda comunicar a instituição.
-                    <br>
-                    senac@edu.pe
+                <div class="item-branco">
+                    <p>Assinatura: ____________________________</p>
+                </div>
+                <div class="infos-verso">
+                    <h3>Este cartão é pessoal e intransferível.<br>Em caso de perda, comunicar a instituição.<br>Contato: senac@edu.pe</h3>
                 </div>
             </div>
+
         </div>
     </div>
 
-</body>
+    <script>
+        function virarCartao() {
+            const cartao = document.getElementById('cartao');
+            cartao.classList.toggle('girar');
+        }
+    </script>
 
+</body>
 </html>

@@ -1,99 +1,119 @@
-body{
-    background: #e5e5e5;
-    font-family: Arial, Helvetica, sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
 }
 
-.cartao{
+/* O Container define o tamanho fixo do cartão e a perspectiva 3D */
+.cartao-container {
     width: 600px;
     height: 400px;
     perspective: 1000px;
+    cursor: pointer;
 }
 
-.cartao-interno{
+/* O elemento interno que vai de fato rotacionar */
+.cartao-interno {
     width: 100%;
     height: 100%;
     position: relative;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
     transform-style: preserve-3d;
-    transition: transform 1s;
 }
 
-.cartao:hover .cartao-interno{
+/* Classe ativada pelo JavaScript para girar */
+.cartao-interno.girar {
     transform: rotateY(180deg);
 }
 
-.frente,
-.verso{
+/* Estilo comum para as duas faces (Frente e Verso) */
+.face {
     position: absolute;
     width: 100%;
     height: 100%;
-    border-radius: 25px;
-    background: linear-gradient(135deg, #163ff8, #8b0dda);
+    backface-visibility: hidden; /* Esconde o "fundo" da face quando ela vira */
+    border: solid 2px blue;
+    border-radius: 40px;
+    padding: 25px;
+    background: linear-gradient(#163ff8, #8b0dda);
     color: white;
-    padding: 20px;
-    box-sizing: border-box;
-    backface-visibility: hidden;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-.conteudo{
     display: flex;
-    gap: 30px;
-    margin-top: 20px;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.carteira-img{
-    width: 180px;
-    height: 200px;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 3px solid white;
+/* Ajustes específicos da Frente */
+.conteudo-frente {
+    display: flex;
+    align-items: center;
+    gap: 40px;
 }
 
-.carteira-img img{
-    width: 100%;
-    height: 100%;
+.carteira-img, img {
+    width: 160px;
+    height: 190px;
+    border-radius: 10px;
     object-fit: cover;
 }
 
-.dados{
-    line-height: 1.8;
+.carteira-img {
+    border: solid 2px rgb(202, 29, 211);
 }
 
-.footer{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    right: 20px;
+.dados p {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
 }
 
-.verso{
-    transform: rotateY(180deg);
+.footer {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
 }
 
-.item-preto{
+/* Ajustes específicos do Verso */
+.verso {
+    transform: rotateY(180deg); /* O verso já começa "de costas" no espaço 3D */
+}
+
+.item-preto {
+    width: 100%;
+    height: 45px;
+    background-color: black;
+    border-radius: 5px;
+}
+
+.item-branco {
     width: 100%;
     height: 50px;
-    background: black;
-    margin-top: 30px;
+    background-color: #fff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
     border-radius: 5px;
+    margin: 15px 0;
 }
 
-.assinatura{
-    background: white;
-    color: black;
-    padding: 15px;
-    margin-top: 40px;
-    border-radius: 5px;
-}
-.texto{
-    margin-top: 40px;
+.infos-verso h3 {
+    font-size: 0.9rem;
     text-align: center;
-    line-height: 1.6;
+    font-weight: normal;
+    opacity: 0.9;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 5px 0;
 }
